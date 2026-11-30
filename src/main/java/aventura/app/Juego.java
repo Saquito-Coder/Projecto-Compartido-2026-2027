@@ -13,9 +13,9 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "La nave perdio la conexion con LA TIERRA, los moteres estaban fallando y el oxigeno se estava agotando. " +
+    private static String descripcionJuego = "La nave perdio la conexion con LA TIERRA, los motores estaban fallando y el oxigeno se estaba agotando. " +
             "Pero algo pasó , cuando estabas viajando con tu equipo explorando una galaxia desconocida ,se escucho una fuerte explosion y todo se volvio negro , cuando abriste los ojos y tu equipo habia desaparecido , las alarmas sonaron avisando de los problemas que habia en la nave ." +
-            "Resuelve acertijos , agarra objetos clave y resuelve acertijos . ¿Conseguiras ecapar sano y asalvo?";
+            "Resuelve acertijos , agarra objetos clave y resuelve acertijos . ¿Conseguiras escapar sano y salvo?";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
@@ -38,7 +38,7 @@ public class Juego {
     private static String[] inventario = new String[5];
 
     // Variable que guarda la posición actual del jugador
-    private static int habitacionActual = 0; // Empezamos en la primera habitación
+    private static int habitacionActual = 2; // Empezamos en la primera habitación
 
     // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
@@ -61,6 +61,7 @@ public class Juego {
         while (jugando) {
 
             // TODO 3: Leer el comando del usuario por teclado
+            System.out.print("Introduce un comando");
             System.out.print("\n> ");
             //String comando = ...;
             String comandoIntroducido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
@@ -70,7 +71,32 @@ public class Juego {
              Debe gestionar como mínimo: "ayuda", "mirar", "inventario",
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
+            switch (comandoIntroducido){
+                case "ir": {
+                    System.out.print("¿A dónde quieres ir?");
+                    System.out.print("\n> ");
+                    String dirIntro = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
 
+                    if (dirIntro.equals("izquierda") && habitacionActual > 0) {
+                        habitacionActual--;
+                        System.out.println("Te has movido a la izquierda: " + habitaciones[habitacionActual]);
+                    } else if (dirIntro.equals("derecha") && habitacionActual < habitaciones.length - 1) {
+                        habitacionActual++;
+                        System.out.println("Te has movido a la derecha: " + habitaciones[habitacionActual]);
+                    } else {
+                        System.out.println("No puedes ir ahí");
+                    }
+                    break;
+                }
+
+                case "coger":{
+
+                }
+
+                case "salir":{
+
+                }
+            }
 
         }
 
