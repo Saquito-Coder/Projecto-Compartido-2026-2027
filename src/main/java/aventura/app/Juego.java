@@ -13,9 +13,9 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "La nave perdio la conexion con LA TIERRA, los moteres estaban fallando y el oxigeno se estava agotando. " +
+    private static String descripcionJuego = "La nave perdio la conexion con LA TIERRA, los motores estaban fallando y el oxigeno se estaba agotando. " +
             "Pero algo pasó , cuando estabas viajando con tu equipo explorando una galaxia desconocida ,se escucho una fuerte explosion y todo se volvio negro , cuando abriste los ojos y tu equipo habia desaparecido , las alarmas sonaron avisando de los problemas que habia en la nave ." +
-            "Resuelve acertijos , agarra objetos clave y resuelve acertijos . ¿Conseguiras ecapar sano y asalvo?";
+            "Resuelve acertijos , agarra objetos clave y resuelve acertijos . ¿Conseguiras escapar sano y salvo?";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
