@@ -1,5 +1,6 @@
 package aventura.app;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -62,7 +63,7 @@ public class Juego {
             // TODO 3: Leer el comando del usuario por teclado
             System.out.print("\n> ");
             //String comando = ...;
-
+            String comandoIntroducido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
              para procesar el 'comando' del usuario.
