@@ -20,9 +20,9 @@ public class Juego {
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
-            "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
+            "Estás en la sala de control de la nave. Hay una puerta a la DERECHA.",  // Posición 0
+            "Estás en el pasillo principal de la nave. Hay puertas a la DERECHA y a la IZQUIERDA.", // Posición 1
+            "Estás en la sala de escape. La puerta de emergencia está bloqueada y necesitas encontrar el código para abrirla.", // Posición 2
             // Borra las habitaciones y escribe las tuyas
     };
 
