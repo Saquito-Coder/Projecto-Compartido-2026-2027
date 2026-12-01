@@ -1,5 +1,7 @@
 package aventura.app;
 
+import aventura.utils.MiEntradaSalida;
+
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -89,8 +91,59 @@ public class Juego {
                     break;
                 }
 
-                case "coger":{
+                case "coger": {
+                    boolean hayObjeto = false;
 
+                    //Compruebo si hay objetos en la sala actual
+                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                        if (objetosMapa[habitacionActual][i] != null){
+                            hayObjeto = true;
+                            break;
+
+                        }
+                    }
+                    //En caso de que si hay pregunto q objeto quiere coger
+                    if (hayObjeto){
+                        System.out.print("¿Qué objeto quieres coger?\n -");
+                        MiEntradaSalida.imprimirNoNulos(objetosMapa[habitacionActual]);
+                        System.out.print("\n> ");
+                        String objetoPedido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
+
+                        int indiceObjeto = -1;
+                        //Recorro los objetos de habitacion y si encuentro el objeto q busco se lo digo a la variable auxiliar
+                        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+                            if (objetosMapa[habitacionActual][i] != null && objetosMapa[habitacionActual][i].equals(objetoPedido)) {
+                                indiceObjeto = i;
+                                break;
+                            }
+                        }
+
+                        if (indiceObjeto != -1) {
+                            boolean objetoGuardado = false;
+                            //Si el inventario esta vacio paso el objeto a mi inventario y el objeto lo pongo a null
+                            //para q desaparezca del mapa y se lo muestro al jugador
+                            for (int j = 0; j < inventario.length; j++) {
+                                if (inventario[j] == null) {
+                                    inventario[j] = objetoPedido;
+                                    objetosMapa[habitacionActual][indiceObjeto] = null;
+                                    objetoGuardado = true;
+                                    System.out.println("Has cogido: " + objetoPedido);
+                                    System.out.print("Inventario:");
+                                    MiEntradaSalida.imprimirNoNulos(inventario);
+                                    System.out.println(" ");
+                                    break;
+                                }
+                            }
+
+                            if (!objetoGuardado) {
+                                System.out.println("No tienes espacio en el inventario."); //Si no se ha llegado a cambiar objetoGuardado a true es porque el objeto no existia/mal introducido o el inventario esta lleno
+                            }
+                        } else {
+                            System.out.println("Ese objeto no está aquí.");
+                        }
+                        break;
+                    }
+                    System.out.println("En esta sala no hay objetos");
                 }
 
                 case "salir":{
@@ -111,4 +164,6 @@ public class Juego {
     private static void procesarComandoCoger(String comando) { ... }
     private static void mostrarInfoHabitacion() { ... }
     */
-}
+
+    }
+
