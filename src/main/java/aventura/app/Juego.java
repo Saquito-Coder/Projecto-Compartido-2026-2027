@@ -27,10 +27,10 @@ public class Juego {
 
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
-    private static String[][] objetosMapa = new String[][]{
-            {"bombona de oxigeno","linterna" },           // Objetos en Habitación 0
-            {"llave inglesa" ,"tarjeta de acceso"},           // Objetos en Habitación 1
-            {"botiquin", "codigo de seguridad"},      // Objetos en Habitación 2
+    private static String[][] objetosMapa = {
+            {null, null},           // Objetos en Habitación 0
+            {null, null},           // Objetos en Habitación 1
+            {"llave", "nota"},      // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
