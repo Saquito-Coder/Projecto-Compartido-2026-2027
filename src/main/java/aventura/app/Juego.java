@@ -57,7 +57,7 @@ public class Juego {
 
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
-
+        System.out.println(habitaciones[habitacionActual]);
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
