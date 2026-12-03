@@ -10,8 +10,6 @@ import java.util.Scanner;
  * Esqueleto para la Misión 1 (UD1-UD3).
  * VUESTRO TRABAJO es rellenar todos los TODO
  */
-
-
 public class Juego {
 
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
@@ -35,7 +33,7 @@ public class Juego {
     private static String[][] objetosMapa = {
             {null, null},           // Objetos en Habitación 0
             {null, null},           // Objetos en Habitación 1
-            {"llave", "codigo"},      // Objetos en Habitación 2
+            {"llave", "nota"},      // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
