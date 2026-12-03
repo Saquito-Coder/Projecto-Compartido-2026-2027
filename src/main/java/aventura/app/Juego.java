@@ -10,6 +10,8 @@ import java.util.Scanner;
  * Esqueleto para la Misión 1 (UD1-UD3).
  * VUESTRO TRABAJO es rellenar todos los TODO
  */
+
+
 public class Juego {
 
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
@@ -33,14 +35,14 @@ public class Juego {
     private static String[][] objetosMapa = {
             {null, null},           // Objetos en Habitación 0
             {null, null},           // Objetos en Habitación 1
-            {"llave", "nota"},      // Objetos en Habitación 2
+            {"llave", "codigo"},      // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
     private static String[] inventario = new String[5];
 
     // Variable que guarda la posición actual del jugador
-    private static int habitacionActual = 2; // Empezamos en la primera habitación
+    private static int habitacionActual = 0; // Empezamos en la primera habitación
 
     // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
@@ -61,7 +63,6 @@ public class Juego {
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
-
             // TODO 3: Leer el comando del usuario por teclado
             System.out.print("Introduce un comando");
             System.out.print("\n> ");
@@ -147,15 +148,28 @@ public class Juego {
                 }
 
                 case "salir":{
+                    if (habitacionActual == 2){
+                    boolean tieneLlave = false;
+                        for (String s : inventario) {
+                            if (s.equals("codigo")) {
+                                tieneLlave = true;
+                                break;
+                            }
+                        }
+                        if (tieneLlave){
+                            System.out.println("Sacas el codigo de tu mochila y abres la puerta y huyes es una pequeña nave de rescate");
+                            jugando = false;
+                        }else System.out.println("Necesitas el codigo de 4 numeros para abir la puerta");
 
+                    }else System.out.println("Para salir tienes que estar en la sala de escape (ULTIMA SALA) y tener el codigo para abrir la puerta");
+                    break;
                 }
             }
 
         }
-
-        System.out.println("¡Gracias por jugar!");
         scanner.close();
     }
+
 
     /*
     (Opcional - Buenas Prácticas)
