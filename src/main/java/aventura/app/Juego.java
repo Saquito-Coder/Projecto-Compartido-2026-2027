@@ -73,6 +73,7 @@ public class Juego {
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
             switch (comandoIntroducido){
+                case "ayuda" -> funcionAyuda();
                 case "ir" -> funcionIr(scanner);
                 case "coger" -> funcionCogerObjeto(scanner);
                 case "salir" -> jugando = !funcionSalir();
@@ -172,6 +173,19 @@ public class Juego {
         return false;
     }
 
+    private static void funcionAyuda(){
+        System.out.println("-----------------------------------------------------------------------------");
+        System.out.println("                               MENU DE AYUDA");
+        System.out.println("-----------------------------------------------------------------------------");
+        System.out.println("-ayuda:Muestra los comandos disponibles para ayudar al jugador");
+        System.out.println("-mirar:Indica en que habitacion estas y si hay objetos en la sala");
+        System.out.println("-ir:Permite moverte entre salas/habitaciones (puedes IZQUIERDA y DERECHA)");
+        System.out.println("-coger:Permite coger objetos que hayan en las habitaciones)");
+        System.out.println("-inventario:Permite comprobar tu inventario actual)");
+        System.out.println("-salir:Comando para acabar el juego con ciertos requisitos)");
+        System.out.println("-----------------------------------------------------------------------------");
+
+    }
 
     /*
     (Opcional - Buenas Prácticas)
