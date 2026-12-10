@@ -76,6 +76,7 @@ public class Juego {
                 case "ayuda" -> funcionAyuda();
                 case "ir" -> funcionIr(scanner);
                 case "coger" -> funcionCogerObjeto(scanner);
+                case "mirar" -> funcionMirar();
                 case "salir" -> jugando = !funcionSalir();
                 default -> System.out.println("Comando no reconocido. Escribe 'ayuda' para ver los comandos.");
             }
@@ -185,6 +186,13 @@ public class Juego {
         System.out.println("-salir:Comando para acabar el juego con ciertos requisitos)");
         System.out.println("-----------------------------------------------------------------------------");
 
+    }
+
+    private static void funcionMirar(){
+        System.out.println(habitaciones[habitacionActual]);
+        System.out.print("Objetos en la sala: ");
+        MiEntradaSalida.imprimirNoNulos( objetosMapa[habitacionActual]);
+        System.out.println();
     }
 
     /*
