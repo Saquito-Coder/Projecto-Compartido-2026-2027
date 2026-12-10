@@ -73,99 +73,103 @@ public class Juego {
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
             switch (comandoIntroducido){
-                case "ir": {
-                    System.out.print("¿A dónde quieres ir?");
-                    System.out.print("\n> ");
-                    String dirIntro = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
-
-                    if (dirIntro.equals("izquierda") && habitacionActual > 0) {
-                        habitacionActual--;
-                        System.out.println("Te has movido a la izquierda: " + habitaciones[habitacionActual]);
-                    } else if (dirIntro.equals("derecha") && habitacionActual < habitaciones.length - 1) {
-                        habitacionActual++;
-                        System.out.println("Te has movido a la derecha: " + habitaciones[habitacionActual]);
-                    } else {
-                        System.out.println("No puedes ir ahí");
-                    }
-                    break;
-                }
-
-                case "coger": {
-                    boolean hayObjeto = false;
-
-                    //Compruebo si hay objetos en la sala actual
-                    for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
-                        if (objetosMapa[habitacionActual][i] != null){
-                            hayObjeto = true;
-                            break;
-
-                        }
-                    }
-                    //En caso de que si hay pregunto q objeto quiere coger
-                    if (hayObjeto){
-                        System.out.print("¿Qué objeto quieres coger?\n -");
-                        MiEntradaSalida.imprimirNoNulos(objetosMapa[habitacionActual]);
-                        System.out.print("\n> ");
-                        String objetoPedido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
-
-                        int indiceObjeto = -1;
-                        //Recorro los objetos de habitacion y si encuentro el objeto q busco se lo digo a la variable auxiliar
-                        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
-                            if (objetosMapa[habitacionActual][i] != null && objetosMapa[habitacionActual][i].equals(objetoPedido)) {
-                                indiceObjeto = i;
-                                break;
-                            }
-                        }
-
-                        if (indiceObjeto != -1) {
-                            boolean objetoGuardado = false;
-                            //Si el inventario esta vacio paso el objeto a mi inventario y el objeto lo pongo a null
-                            //para q desaparezca del mapa y se lo muestro al jugador
-                            for (int j = 0; j < inventario.length; j++) {
-                                if (inventario[j] == null) {
-                                    inventario[j] = objetoPedido;
-                                    objetosMapa[habitacionActual][indiceObjeto] = null;
-                                    objetoGuardado = true;
-                                    System.out.println("Has cogido: " + objetoPedido);
-                                    System.out.print("Inventario:");
-                                    MiEntradaSalida.imprimirNoNulos(inventario);
-                                    System.out.println(" ");
-                                    break;
-                                }
-                            }
-
-                            if (!objetoGuardado) {
-                                System.out.println("No tienes espacio en el inventario."); //Si no se ha llegado a cambiar objetoGuardado a true es porque el objeto no existia/mal introducido o el inventario esta lleno
-                            }
-                        } else {
-                            System.out.println("Ese objeto no está aquí.");
-                        }
-                        break;
-                    }
-                    System.out.println("En esta sala no hay objetos");
-                }
-
-                case "salir":{
-                    if (habitacionActual == 2){
-                    boolean tieneLlave = false;
-                        for (String s : inventario) {
-                            if (s.equals("codigo")) {
-                                tieneLlave = true;
-                                break;
-                            }
-                        }
-                        if (tieneLlave){
-                            System.out.println("Sacas el codigo de tu mochila y abres la puerta y huyes es una pequeña nave de rescate");
-                            jugando = false;
-                        }else System.out.println("Necesitas el codigo de 4 numeros para abir la puerta");
-
-                    }else System.out.println("Para salir tienes que estar en la sala de escape (ULTIMA SALA) y tener el codigo para abrir la puerta");
-                    break;
-                }
+                case "ir" -> funcionIr(scanner);
+                case "coger" -> funcionCogerObjeto(scanner);
+                case "salir" -> jugando = !funcionSalir();
+                default -> System.out.println("Comando no reconocido. Escribe 'ayuda' para ver los comandos.");
             }
 
+
+
         }
+
         scanner.close();
+    }
+    private static void funcionIr(Scanner scanner) {
+        System.out.print("¿A dónde quieres ir?");
+        System.out.print("\n> ");
+        String dirIntro = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
+
+        if (dirIntro.equals("izquierda") && habitacionActual > 0) {
+            habitacionActual--;
+            System.out.println("Te has movido a la izquierda: " + habitaciones[habitacionActual]);
+        } else if (dirIntro.equals("derecha") && habitacionActual < habitaciones.length - 1) {
+            habitacionActual++;
+            System.out.println("Te has movido a la derecha: " + habitaciones[habitacionActual]);
+        } else {
+            System.out.println("No puedes ir ahí");
+        }
+    }
+
+    private static void funcionCogerObjeto(Scanner scanner) {
+        boolean hayObjeto = false;
+
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+            if (objetosMapa[habitacionActual][i] != null) {
+                hayObjeto = true;
+                break;
+            }
+        }
+
+        if (!hayObjeto) {
+            System.out.println("En esta sala no hay objetos");
+            return;
+        }
+
+        System.out.print("¿Qué objeto quieres coger?\n -");
+        MiEntradaSalida.imprimirNoNulos(objetosMapa[habitacionActual]);
+        System.out.print("\n> ");
+        String objetoPedido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
+
+        int indiceObjeto = -1;
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {
+            if (objetosMapa[habitacionActual][i] != null && objetosMapa[habitacionActual][i].equals(objetoPedido)) {
+                indiceObjeto = i;
+                break;
+            }
+        }
+
+        if (indiceObjeto == -1) {
+            System.out.println("Ese objeto no está aquí.");
+            return;
+        }
+
+        for (int j = 0; j < inventario.length; j++) {
+            if (inventario[j] == null) {
+                inventario[j] = objetoPedido;
+                objetosMapa[habitacionActual][indiceObjeto] = null;
+                System.out.println("Has cogido: " + objetoPedido);
+                System.out.print("Inventario:");
+                MiEntradaSalida.imprimirNoNulos(inventario);
+                System.out.println(" ");
+                return;
+            }
+        }
+
+        System.out.println("No tienes espacio en el inventario.");
+    }
+
+    private static boolean funcionSalir() {
+        if (habitacionActual != 2) {
+            System.out.println("Para salir tienes que estar en la sala de escape (ULTIMA SALA) y tener el codigo para abrir la puerta");
+            return false;
+        }
+
+        boolean tieneLlave = false;
+        for (String s : inventario) {
+            if ("codigo de seguridad".equals(s)) {
+                tieneLlave = true;
+                break;
+            }
+        }
+
+        if (tieneLlave) {
+            System.out.println("Sacas el codigo de tu mochila y abres la puerta y huyes es una pequeña nave de rescate");
+            return true;
+        }
+
+        System.out.println("Necesitas el codigo de 4 numeros para abir la puerta");
+        return false;
     }
 
 
