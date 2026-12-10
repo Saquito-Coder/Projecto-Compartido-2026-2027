@@ -32,7 +32,7 @@ public class Juego {
     // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
             {"bombona de oxigeno","linterna" },           // Objetos en Habitación 0
-            {"llave inglesa" ,"tarjeta de acceso"},           // Objetos en Habitación 1
+            {"llave inglesa" , null},           // Objetos en Habitación 1
             {"botiquin", "codigo de seguridad"},      // Objetos en Habitación 2
     };
 
@@ -51,10 +51,11 @@ public class Juego {
         boolean jugando = true;
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
-        System.out.println("------------------------------------------");
+        System.out.println("------------------------------------------------------------------------------------");
 
         // TODO 1a: Muestra la descripción general del juego
-
+        System.out.println(descripcionJuego);
+        System.out.println("------------------------------------------------------------------------------------");
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
         System.out.println(habitaciones[habitacionActual]);
@@ -201,14 +202,6 @@ public class Juego {
         MiEntradaSalida.imprimirNoNulos(inventario);
         System.out.println();
     }
-
-    /*
-    (Opcional - Buenas Prácticas)
-    Si el 'switch' se vuelve muy grande, podéis crear métodos privados
-    para organizar el código, por ejemplo:
-    private static void procesarComandoCoger(String comando) { ... }
-    private static void mostrarInfoHabitacion() { ... }
-    */
 
     }
 
