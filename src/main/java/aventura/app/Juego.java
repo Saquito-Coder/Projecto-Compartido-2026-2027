@@ -5,31 +5,21 @@ import aventura.utils.MiEntradaSalida;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * Clase principal del juego "Tu Propia Aventura".
- * Esqueleto para la Misión 1 (UD1-UD3).
- * VUESTRO TRABAJO es rellenar todos los TODO
- */
-public class Juego {
 
-    // --- NÚCLEO: Definición de Datos (FASE 1) ---
-    // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
+public class Juego {
 
     private static String descripcionJuego = "La nave perdio la conexion con LA TIERRA, los motores estaban fallando y el oxigeno se estaba agotando. " +
             "Pero algo pasó , cuando estabas viajando con tu equipo explorando una galaxia desconocida ,se escucho una fuerte explosion y todo se volvio negro , cuando abriste los ojos y tu equipo habia desaparecido , las alarmas sonaron avisando de los problemas que habia en la nave ." +
             "Resuelve acertijos , agarra objetos clave y resuelve acertijos . ¿Conseguiras escapar sano y salvo?";
 
     // El mapa de habitaciones.
-    // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
             "Estás en la sala de control de la nave. Hay una puerta a la DERECHA.",  // Posición 0
             "Estás en el pasillo principal de la nave. Hay puertas a la DERECHA y a la IZQUIERDA.", // Posición 1
             "Estás en la sala de escape. La puerta de emergencia está bloqueada y necesitas encontrar el código para abrirla.", // Posición 2
-            // Borra las habitaciones y escribe las tuyas
     };
 
     // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
             {"bombona de oxigeno","linterna" },           // Objetos en Habitación 0
             {"llave inglesa" , null},           // Objetos en Habitación 1
@@ -42,37 +32,23 @@ public class Juego {
     // Variable que guarda la posición actual del jugador
     private static int habitacionActual = 0; // Empezamos en la primera habitación
 
-    // --- FIN DE LA DEFINICIÓN DE DATOS ---
-
 
     public static void main(String[] args) {
-        // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
         Scanner scanner = new Scanner(System.in);
         boolean jugando = true;
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------------------------------------------------");
-
-        // TODO 1a: Muestra la descripción general del juego
         System.out.println(descripcionJuego);
         System.out.println("------------------------------------------------------------------------------------");
-        // TODO 1b: Muestra la descripción de la primera habitación
-        // Pista: System.out.println(habitaciones[...]);
         System.out.println(habitaciones[habitacionActual]);
 
-        // TODO 2: Iniciar el bucle principal del juego (game loop)
         while (jugando) {
-            // TODO 3: Leer el comando del usuario por teclado
             System.out.print("Introduce un comando");
             System.out.print("\n> ");
-            //String comando = ...;
+
             String comandoIntroducido = scanner.nextLine().toLowerCase(Locale.ROOT).trim();
-            /*
-            TODO 4: Crear un 'switch' o una estructura 'if-else if'
-             para procesar el 'comando' del usuario.
-             Debe gestionar como mínimo: "ayuda", "mirar", "inventario",
-             "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
-             */
+
             switch (comandoIntroducido){
                 case "ayuda" -> funcionAyuda();
                 case "ir" -> funcionIr(scanner);
@@ -82,13 +58,16 @@ public class Juego {
                 case "salir" -> jugando = !funcionSalir();
                 default -> System.out.println("Comando no reconocido. Escribe 'ayuda' para ver los comandos.");
             }
-
-
-
         }
 
         scanner.close();
     }
+
+    /**
+     * Metodo que pregunta a donde quieres moverte y tu eligues la dirrecion comprobando los limites segun
+     * habitaciones[habitacionActual]
+     * @param scanner El que va a leer la direecion a la que vas
+     */
     private static void funcionIr(Scanner scanner) {
         System.out.print("¿A dónde quieres ir?");
         System.out.print("\n> ");
@@ -105,6 +84,11 @@ public class Juego {
         }
     }
 
+    /**
+     * Metodo que comprueba si hay objetos en tu habitacionActual si los hay entra y pregunta que objeto coger y si existe
+     * ese objeto a coger y tienes espacio en el inventario lo guarda y lo borra en el mapa si no nada
+     * @param scanner El que va a leer el objeto que vas a querer coger
+     */
     private static void funcionCogerObjeto(Scanner scanner) {
         boolean hayObjeto = false;
 
@@ -153,6 +137,12 @@ public class Juego {
         System.out.println("No tienes espacio en el inventario.");
     }
 
+    /**
+     *Metodo que permite acabar el juego si cumples con un objeto en tu inventario y estas en un lugar especifico
+     * el metodo comprueba si estas en la sala de escape si estas continua y comprueba si tienes el objeto para salir
+     * si lo tienes tambien devuelve falso que hace q el juego acabe y finalice el programa
+     * @return True si se cumple los requisitos para salir False si no cumples algunos de los 2 requisitos
+     */
     private static boolean funcionSalir() {
         if (habitacionActual != 2) {
             System.out.println("Para salir tienes que estar en la sala de escape (ULTIMA SALA) y tener el codigo para abrir la puerta");
@@ -176,6 +166,9 @@ public class Juego {
         return false;
     }
 
+    /**
+     * Metodoo que muestra un menu apra ayudar al jugador
+     */
     private static void funcionAyuda(){
         System.out.println("-----------------------------------------------------------------------------");
         System.out.println("                               MENU DE AYUDA");
@@ -190,6 +183,9 @@ public class Juego {
 
     }
 
+    /**
+     * Metodo que indica la habitacionActual y los objetos en objetosMapa[habitacionActual]
+     */
     private static void funcionMirar(){
         System.out.println(habitaciones[habitacionActual]);
         System.out.print("Objetos en la sala: ");
@@ -197,6 +193,9 @@ public class Juego {
         System.out.println();
     }
 
+    /**
+     * Metodo que indica que tienes en tu inventario
+     */
     private static void funcionInventario(){
         System.out.print("Inventario: ");
         MiEntradaSalida.imprimirNoNulos(inventario);
